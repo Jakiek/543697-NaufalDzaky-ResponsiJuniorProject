@@ -1,0 +1,23 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Responsi.App"
+             RequestedThemeVariant="Light">
+    <Application.Resources>
+        <Color x:Key="SystemAccentColor">#0B2545</Color>
+        <SolidColorBrush x:Key="AccentButtonBackground" Color="#0B2545" />
+        <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#13315C" />
+        <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#081B33" />
+        <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#DCE6F2" />
+        <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="#CDDAEA" />
+        <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="#DCE6F2" />
+        <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="#CDDAEA" />
+        <x:Double x:Key="DataGridRowSelectedBackgroundOpacity">1</x:Double>
+        <x:Double x:Key="DataGridRowSelectedHoveredBackgroundOpacity">1</x:Double>
+        <x:Double x:Key="DataGridRowSelectedUnfocusedBackgroundOpacity">1</x:Double>
+        <x:Double x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundOpacity">1</x:Double>
+    </Application.Resources>
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    </Application.Styles>
+</Application>

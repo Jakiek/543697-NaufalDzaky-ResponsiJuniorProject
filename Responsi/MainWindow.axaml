@@ -1,0 +1,102 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="using:Responsi.Models"
+        x:Class="Responsi.MainWindow"
+        Title="Developer Team Performance Tracker"
+        Width="1000" Height="680" MinWidth="860" MinHeight="560"
+        Icon="/Assets/logo.png"
+        WindowStartupLocation="CenterScreen"
+        Background="White">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="#0B2545" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+        <Style Selector="TextBlock.section">
+            <Setter Property="Foreground" Value="#5B6B82" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="MinWidth" Value="96" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="#0B2545" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#0B2545" Padding="20,14">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Image Source="/Assets/logo.png" Width="40" Height="40" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Aplikasi HRD" Foreground="#AFC3DA" FontSize="12" />
+                    <TextBlock Text="Developer Team Performance Tracker" Foreground="White" FontSize="20" FontWeight="Bold" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="TxtStatus" DockPanel.Dock="Bottom" Margin="20,0,20,12" Foreground="#5B6B82" FontSize="12" />
+
+        <Grid Margin="20,16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" RowSpacing="10">
+            <TextBlock Classes="section" Text="DATA DEVELOPER" />
+            <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                <StackPanel>
+                    <TextBlock Classes="label" Text="Nama Developer" />
+                    <TextBox x:Name="TxtNama" PlaceholderText="Nama developer" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Classes="label" Text="Pilih Proyek" />
+                    <ComboBox x:Name="CmbProyek" PlaceholderText="Pilih proyek" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Classes="label" Text="Status Kontrak" />
+                    <ComboBox x:Name="CmbStatusKontrak" PlaceholderText="Pilih status" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Grid.Row="2" Classes="section" Text="DATA KINERJA" />
+            <Grid Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                <StackPanel>
+                    <TextBlock Classes="label" Text="Fitur Selesai" />
+                    <TextBox x:Name="TxtFiturSelesai" PlaceholderText="Jumlah fitur yang dikerjakan" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Classes="label" Text="Jumlah Bug" />
+                    <TextBox x:Name="TxtJumlahBug" PlaceholderText="Jumlah bug yang ditemukan" />
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                <Button Classes="accent" Content="INSERT" Click="BtnInsert_Click" />
+                <Button Content="UPDATE" Click="BtnUpdate_Click" />
+                <Button Content="DELETE" Click="BtnDelete_Click" />
+                <Button Content="CLEAR" Click="BtnClear_Click" />
+            </StackPanel>
+
+            <TextBlock Grid.Row="5" Classes="section" Text="DAFTAR PERFORMA TIM" Margin="0,6,0,0" />
+            <DataGrid Grid.Row="6" x:Name="DgDeveloper" x:DataType="m:Developer"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      GridLinesVisibility="Horizontal" BorderBrush="#D9E1EC" BorderThickness="1"
+                      SelectionChanged="DgDeveloper_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nama Developer" Binding="{Binding NamaDeveloper}" Width="*" />
+                    <DataGridTextColumn Header="Status Kontrak" Binding="{Binding StatusKontrak}" Width="Auto" />
+                    <DataGridTextColumn Header="Nama Proyek" Binding="{Binding NamaProyek}" Width="*" />
+                    <DataGridTextColumn Header="Fitur Selesai" Binding="{Binding FiturSelesai}" Width="Auto" />
+                    <DataGridTextColumn Header="Jumlah Bug" Binding="{Binding JumlahBug}" Width="Auto" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</Window>
