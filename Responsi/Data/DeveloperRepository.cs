@@ -10,14 +10,7 @@ public class DeveloperRepository(string connectionString)
     {
         await using var conn = new NpgsqlConnection(connectionString);
         await conn.OpenAsync();
-        await using var cmd = new NpgsqlCommand(
-            """
-            SELECT d.id_dev, d.nama_dev, d.status_kontrak, d.fitur_selesai,
-                   d.jumlah_bug, d.id_proyek, p.nama_proyek
-            FROM developer d
-            LEFT JOIN proyek p ON p.id_proyek = d.id_proyek
-            ORDER BY d.id_dev
-            """, conn);
+        await using var cmd = new NpgsqlCommand("SELECT * FROM developer_select()", conn);
         await using var reader = await cmd.ExecuteReaderAsync();
 
         var developers = new List<Developer>();
@@ -36,25 +29,14 @@ public class DeveloperRepository(string connectionString)
     }
 
     public Task<bool> InsertAsync(Developer developer) => ExecuteAsync(
-        """
-        INSERT INTO developer (nama_dev, status_kontrak, fitur_selesai, jumlah_bug, id_proyek)
-        VALUES (@nama, @status_kontrak, @fitur_selesai, @jumlah_bug, @proyek)
-        """,
+        "SELECT developer_insert(@nama, @status_kontrak, @fitur_selesai, @jumlah_bug, @proyek)",
         DeveloperParameters(developer));
 
     public Task<bool> UpdateAsync(Developer developer) => ExecuteAsync(
-        """
-        UPDATE developer
-        SET nama_dev       = @nama,
-            status_kontrak = @status_kontrak,
-            fitur_selesai  = @fitur_selesai,
-            jumlah_bug     = @jumlah_bug,
-            id_proyek      = @proyek
-        WHERE id_dev = @id
-        """,
+        "SELECT developer_update(@id, @nama, @status_kontrak, @fitur_selesai, @jumlah_bug, @proyek)",
         [new("id", developer.IdDeveloper), .. DeveloperParameters(developer)]);
 
-    public Task<bool> DeleteAsync(int id) => ExecuteAsync("DELETE FROM developer WHERE id_dev = @id", [new("id", id)]);
+    public Task<bool> DeleteAsync(int id) => ExecuteAsync("SELECT developer_delete(@id)", [new("id", id)]);
 
     private static NpgsqlParameter[] DeveloperParameters(Developer developer) =>
     [
@@ -71,6 +53,6 @@ public class DeveloperRepository(string connectionString)
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);
         cmd.Parameters.AddRange(parameters);
-        return await cmd.ExecuteNonQueryAsync() > 0;
+        return Convert.ToInt32(await cmd.ExecuteScalarAsync()) > 0;
     }
 }

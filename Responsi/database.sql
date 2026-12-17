@@ -26,12 +26,96 @@ INSERT INTO proyek (nama_proyek, client, budget) VALUES
 
 INSERT INTO developer (nama_dev, status_kontrak, fitur_selesai, jumlah_bug, id_proyek) VALUES
 ('Nopal',  'Full Time', 5,  2, 1),
-('Dzaky',  'Full Time', 4,  1, 1),
+('Dzaky',  'Freelance', 4,  1, 1),
 ('Anton',  'Full Time', 6,  3, 2),
-('Budi',   'Freelance', 3,  0, 2),
+('Budi',   'Freelance', 3,  2, 2),
 ('Chris',  'Full Time', 8,  4, 3),
 ('Darsi',  'Full Time', 7,  2, 3),
 ('Enel',   'Full Time', 10, 5, 4),
 ('Fadli',  'Freelance', 4,  1, 4),
 ('Gon',    'Full Time', 12, 6, 5),
 ('Hayday', 'Full Time', 11, 3, 5);
+
+CREATE OR REPLACE FUNCTION proyek_select()
+RETURNS TABLE (
+    _id_proyek   INT,
+    _nama_proyek VARCHAR,
+    _client      VARCHAR,
+    _budget      BIGINT
+)
+LANGUAGE plpgsql AS $$
+BEGIN
+    RETURN QUERY
+    SELECT id_proyek, nama_proyek, client, budget
+    FROM proyek
+    ORDER BY id_proyek;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION developer_select()
+RETURNS TABLE (
+    _id_dev         INT,
+    _nama_dev       VARCHAR,
+    _status_kontrak VARCHAR,
+    _fitur_selesai  INT,
+    _jumlah_bug     INT,
+    _id_proyek      INT,
+    _nama_proyek    VARCHAR
+)
+LANGUAGE plpgsql AS $$
+BEGIN
+    RETURN QUERY
+    SELECT d.id_dev, d.nama_dev, d.status_kontrak, d.fitur_selesai,
+           d.jumlah_bug, d.id_proyek, p.nama_proyek
+    FROM developer d
+    LEFT JOIN proyek p ON p.id_proyek = d.id_proyek
+    ORDER BY d.id_dev;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION developer_insert(
+    p_nama TEXT, p_status_kontrak TEXT, p_fitur_selesai INT, p_jumlah_bug INT, p_id_proyek INT
+)
+RETURNS INT
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_id INT;
+BEGIN
+    INSERT INTO developer (nama_dev, status_kontrak, fitur_selesai, jumlah_bug, id_proyek)
+    VALUES (p_nama, p_status_kontrak, p_fitur_selesai, p_jumlah_bug, p_id_proyek)
+    RETURNING id_dev INTO v_id;
+    RETURN v_id;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION developer_update(
+    p_id INT, p_nama TEXT, p_status_kontrak TEXT, p_fitur_selesai INT, p_jumlah_bug INT, p_id_proyek INT
+)
+RETURNS INT
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_rows INT;
+BEGIN
+    UPDATE developer
+    SET nama_dev       = p_nama,
+        status_kontrak = p_status_kontrak,
+        fitur_selesai  = p_fitur_selesai,
+        jumlah_bug     = p_jumlah_bug,
+        id_proyek      = p_id_proyek
+    WHERE id_dev = p_id;
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    RETURN v_rows;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION developer_delete(p_id INT)
+RETURNS INT
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_rows INT;
+BEGIN
+    DELETE FROM developer WHERE id_dev = p_id;
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    RETURN v_rows;
+END;
+$$;

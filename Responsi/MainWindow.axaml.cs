@@ -38,7 +38,7 @@ public partial class MainWindow : Window
     private async void BtnInsert_Click(object? sender, RoutedEventArgs e)
     {
         var developer = await ReadFormAsync();
-        if (developer is null) return;
+        if (developer is null || !await EnsureWithinBudgetAsync(developer)) return;
 
         await ExecuteAsync(() => _developerRepo.InsertAsync(developer), "Data berhasil ditambahkan.");
     }
@@ -50,6 +50,8 @@ public partial class MainWindow : Window
         if (developer is null) return;
 
         developer.IdDeveloper = _selected!.IdDeveloper;
+        if (!await EnsureWithinBudgetAsync(developer)) return;
+
         await ExecuteAsync(() => _developerRepo.UpdateAsync(developer), "Data berhasil diupdate.");
     }
 
@@ -95,6 +97,27 @@ public partial class MainWindow : Window
     {
         if (_selected is not null) return true;
         await Dialog.ShowAsync(this, "Peringatan", "Pilih data di tabel terlebih dahulu.");
+        return false;
+    }
+
+    private async Task<bool> EnsureWithinBudgetAsync(Developer developer)
+    {
+        try
+        {
+            var proyek = _proyekList.First(p => p.IdProyek == developer.IdProyek);
+            var developers = await _developerRepo.GetAllAsync();
+            var totalGaji = developers
+                .Where(d => d.IdProyek == proyek.IdProyek && d.IdDeveloper != developer.IdDeveloper)
+                .Sum(d => d.HitungTotalGaji()) + developer.HitungTotalGaji();
+
+            if (totalGaji <= proyek.Budget) return true;
+            await Dialog.ShowAsync(this, "Underbudget",
+                $"Total gaji proyek {proyek.NamaProyek} menjadi {Developer.Rupiah(totalGaji)}, melebihi budget {Developer.Rupiah(proyek.Budget)}.");
+        }
+        catch (Exception ex)
+        {
+            await Dialog.ShowAsync(this, "Error", ex.Message);
+        }
         return false;
     }
 

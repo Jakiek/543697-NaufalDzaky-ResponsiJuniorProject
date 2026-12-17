@@ -9,7 +9,7 @@ public class ProyekRepository(string connectionString)
     {
         await using var conn = new NpgsqlConnection(connectionString);
         await conn.OpenAsync();
-        await using var cmd = new NpgsqlCommand("SELECT id_proyek, nama_proyek, client, budget FROM proyek ORDER BY id_proyek", conn);
+        await using var cmd = new NpgsqlCommand("SELECT * FROM proyek_select()", conn);
         await using var reader = await cmd.ExecuteReaderAsync();
 
         var proyekList = new List<Proyek>();

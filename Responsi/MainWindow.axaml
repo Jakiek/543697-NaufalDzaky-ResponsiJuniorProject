@@ -95,6 +95,8 @@
                     <DataGridTextColumn Header="Nama Proyek" Binding="{Binding NamaProyek}" Width="*" />
                     <DataGridTextColumn Header="Fitur Selesai" Binding="{Binding FiturSelesai}" Width="Auto" />
                     <DataGridTextColumn Header="Jumlah Bug" Binding="{Binding JumlahBug}" Width="Auto" />
+                    <DataGridTextColumn Header="Skor" Binding="{Binding SkorText}" Width="Auto" />
+                    <DataGridTextColumn Header="Total Gaji" Binding="{Binding TotalGajiText}" Width="Auto" />
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>

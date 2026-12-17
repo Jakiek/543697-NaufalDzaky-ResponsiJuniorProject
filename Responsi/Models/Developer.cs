@@ -1,9 +1,13 @@
+using System.Globalization;
+
 namespace Responsi.Models;
 
-public class Developer
+public abstract class Developer
 {
     public const string FULLTIME = "Full Time";
     public const string FREELANCE = "Freelance";
+
+    private static readonly CultureInfo Indonesia = new("id-ID");
 
     private string _namaDeveloper = string.Empty;
     private int _fiturSelesai;
@@ -12,7 +16,6 @@ public class Developer
     public int IdDeveloper { get; set; }
     public int? IdProyek { get; set; }
     public string NamaProyek { get; set; } = "-";
-    public string StatusKontrak { get; protected set; } = string.Empty;
 
     public string NamaDeveloper
     {
@@ -33,6 +36,18 @@ public class Developer
         get => _jumlahBug;
         set => _jumlahBug = value >= 0 ? value : throw new ArgumentException("Jumlah Bug tidak boleh negatif.");
     }
+
+    public abstract string StatusKontrak { get; }
+
+    public abstract double HitungSkor();
+
+    public abstract long HitungTotalGaji();
+
+    public string SkorText => HitungSkor().ToString("0.##", Indonesia);
+
+    public string TotalGajiText => Rupiah(HitungTotalGaji());
+
+    public static string Rupiah(long nilai) => "Rp " + nilai.ToString("N0", Indonesia);
 
     public static Developer Create(string statusKontrak) => statusKontrak switch
     {
