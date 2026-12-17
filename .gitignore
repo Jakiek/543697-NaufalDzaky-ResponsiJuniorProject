@@ -480,13 +480,3 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
-
-# Local workspace files
-CLAUDE.md
-.claude/
-PROMPT*.md
-PANDUAN*.md
-CHEATSHEET*
-tema*.txt
-identitas.txt
-*.log
